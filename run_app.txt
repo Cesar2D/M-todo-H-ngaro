@@ -1,0 +1,3 @@
+.venv\Scripts\activate
+pip install -r hungaro_app\requirements.txt
+py -m streamlit run hungaro_app\app.py

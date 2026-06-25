@@ -1,4 +1,5 @@
 import math # biblioteca para validar numeros especiais
+import re # biblioteca para validar o formato do texto digitado
 
 import numpy as np # biblioteca para trabalhar com matriz numerica
 
@@ -27,7 +28,14 @@ def validar_valor_numerico(valor_digitado):
         return None, "O campo nao pode ficar vazio."
 
     # aceitar virgula ou ponto como separador decimal
-    texto = str(valor_digitado).strip().replace(",", ".")
+    texto_original = str(valor_digitado).strip()
+
+    # aceitar apenas numero comum sem letra e sem notacao cientifica
+    if not re.fullmatch(r"[+-]?(\d+([,.]\d+)?|[,.]\d+)", texto_original):
+        return None, "Digite apenas numeros comuns como 10 ou 2,5."
+
+    # trocar virgula por ponto para o Python conseguir converter
+    texto = texto_original.replace(",", ".")
 
     # tentar transformar o texto digitado em numero decimal
     try:
